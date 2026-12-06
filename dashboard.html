@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Bank | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <span class="brand-name">Meridian Bank</span>
+                </div>
+
+                <nav class="nav" aria-label="Main Menu">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+                    <a href="{{ url_for('withdraw_page') }}" class="nav-link {{ 'active' if active_page == 'withdraw' else '' }}">Withdraw</a>
+                    <a href="{{ url_for('deposit_page') }}" class="nav-link {{ 'active' if active_page == 'deposit' else '' }}">Deposit</a>
+                    <a href="{{ url_for('transfer_page') }}" class="nav-link {{ 'active' if active_page == 'transfer' else '' }}">Transfer</a>
+                    <a href="{{ url_for('transactions_page') }}" class="nav-link {{ 'active' if active_page == 'transactions' else '' }}">Transactions</a>
+                    <a href="{{ url_for('account_page') }}" class="nav-link {{ 'active' if active_page == 'account' else '' }}">Account</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="mini-profile">
+                    <div class="mini-avatar">
+                        {% if avatar %}
+                        <img src="{{ avatar }}" alt="{{ display_name }}" />
+                        {% else %}
+                        <span>{{ (display_name or username)[0] | upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="mini-info">
+                        <p class="mini-name">{{ display_name or username }}</p>
+                        <p class="mini-sub">@{{ username }} · #{{ account_id }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-link">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="card balance-card">
+                <div class="balance-top">
+                    <span class="label">Available Balance</span>
+                    <span class="id-pill">Account ID #{{ account_id }}</span>
+                </div>
+                <h1 class="balance">${{ '{:,.2f}'.format(balance) }}</h1>
+                <p class="sub-info">Signed in as <strong>{{ display_name or username }}</strong> (@{{ username }})</p>
+            </section>
+
+            <section class="quick-grid">
+                <a href="{{ url_for('withdraw_page') }}" class="quick-card">
+                    <span class="quick-title">Withdraw</span>
+                    <span class="quick-desc">Take out funds from your balance</span>
+                </a>
+                <a href="{{ url_for('deposit_page') }}" class="quick-card">
+                    <span class="quick-title">Deposit</span>
+                    <span class="quick-desc">Add funds into your account</span>
+                </a>
+                <a href="{{ url_for('transfer_page') }}" class="quick-card">
+                    <span class="quick-title">Transfer</span>
+                    <span class="quick-desc">Send money to another user</span>
+                </a>
+                <a href="{{ url_for('transactions_page') }}" class="quick-card">
+                    <span class="quick-title">Transactions</span>
+                    <span class="quick-desc">View full transfer, withdraw &amp; deposit log</span>
+                </a>
+            </section>
+
+        </main>
+    </div>
+</body>
+
+</html>

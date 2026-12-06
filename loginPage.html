@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Bank | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='loginPage.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+    <main id="authShell" class="auth-shell">
+        <section class="orbital-stage" aria-hidden="true">
+            <div class="starfield"></div>
+            <div class="ambient-halo"></div>
+            <div class="solar-system">
+                <div class="orbit-ring orbit-outer">
+                    <div class="planet-two"></div>
+                </div>
+                <div class="orbit-ring orbit-inner">
+                    <div class="planet-one"></div>
+                </div>
+                <div class="central-star"></div>
+            </div>
+            <div class="mt-6 text-center px-6 z-10">
+                <p class="text-xs uppercase tracking-[0.25em] text-zinc-400 font-medium">
+                    Meridian Bank
+                </p>
+                <p class="text-xs text-zinc-500 mt-1">
+                    Safest &amp; Modern
+                </p>
+            </div>
+        </section>
+
+        <section class="form-slot slot-login" aria-label="Login Section">
+            <div class="form-card">
+                <div class="badge-pill">
+                    <span class="badge-dot"></span>
+                    <span>Member Portal</span>
+                </div>
+
+                <h1 class="form-title">Welcome Back</h1>
+                <p class="form-subtitle">Enter your credentials to access your orbit.</p>
+
+                <form id="loginForm" action="/login" method="POST">
+                    <div class="input-group">
+                        <label for="login-username" class="input-label">Username</label>
+                        <input id="login-username" type="text" class="input-field"
+                            placeholder="Enter your username" name="loginUsername"
+                            required autocomplete="username" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="login-password" class="input-label">Password</label>
+                        <input id="login-password" type="password" class="input-field"
+                            name="loginPassword" placeholder="••••••••"
+                            required autocomplete="current-password" />
+                    </div>
+
+                    <button type="submit" class="btn-lime">Log In</button>
+                </form>
+
+                <div class="form-footer">
+                    <span>Don't have an account?</span>
+                    <button type="button" id="toSignupBtn" class="toggle-link">Sign Up</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-slot slot-signup" aria-label="Sign Up Section">
+            <div class="form-card">
+                <div class="badge-pill">
+                    <span class="badge-dot"></span>
+                    <span>New Trajectory</span>
+                </div>
+
+                <h1 class="form-title">Create Account</h1>
+                <p class="form-subtitle">Start your journey with a new account.</p>
+
+                <form id="signupForm" action="/signup" method="POST">
+                    <div class="input-group">
+                        <label for="signup-username" class="input-label">Username</label>
+                        <input id="signup-username" type="text" class="input-field"
+                            placeholder="Choose a username" name="signupUsername"
+                            required autocomplete="username" />
+                    </div>
+
+                    <div class="input-group">
+                        <label for="signup-password" class="input-label">Password</label>
+                        <input id="signup-password" type="password" class="input-field"
+                            name="signupPassword" placeholder="Create a password"
+                            required autocomplete="new-password" />
+                    </div>
+
+                    <button type="submit" class="btn-lime">Sign Up</button>
+                </form>
+
+                <div class="form-footer">
+                    <span>Have an account?</span>
+                    <button type="button" id="toLoginBtn" class="toggle-link">Login</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="statusToast" class="status-toast" role="status" aria-live="polite">
+        <span class="badge-dot"></span>
+        <span id="toastMessage">Action completed</span>
+    </div>
+</body>
+
+</html>

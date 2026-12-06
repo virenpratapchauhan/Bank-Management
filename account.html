@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Bank | Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <span class="brand-name">Meridian Bank</span>
+                </div>
+
+                <nav class="nav" aria-label="Main Menu">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+                    <a href="{{ url_for('withdraw_page') }}" class="nav-link {{ 'active' if active_page == 'withdraw' else '' }}">Withdraw</a>
+                    <a href="{{ url_for('deposit_page') }}" class="nav-link {{ 'active' if active_page == 'deposit' else '' }}">Deposit</a>
+                    <a href="{{ url_for('transfer_page') }}" class="nav-link {{ 'active' if active_page == 'transfer' else '' }}">Transfer</a>
+                    <a href="{{ url_for('transactions_page') }}" class="nav-link {{ 'active' if active_page == 'transactions' else '' }}">Transactions</a>
+                    <a href="{{ url_for('account_page') }}" class="nav-link {{ 'active' if active_page == 'account' else '' }}">Account</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="mini-profile">
+                    <div id="sidebarAvatar" class="mini-avatar">
+                        {% if avatar %}
+                        <img src="{{ avatar }}" alt="{{ display_name }}" />
+                        {% else %}
+                        <span>{{ (display_name or username)[0] | upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="mini-info">
+                        <p id="sidebarName" class="mini-name">{{ display_name or username }}</p>
+                        <p class="mini-sub">@{{ username }} · #{{ account_id }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-link">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="card">
+                <h2 class="section-title">Account Profile</h2>
+                <p class="section-desc">Edit your circular profile photo and account details.</p>
+
+                <form id="profileForm" class="form">
+                    <div class="avatar-row">
+                        <div id="profileAvatarPreview" class="avatar-circle">
+                            {% if avatar %}
+                            <img src="{{ avatar }}" alt="Profile Photo" />
+                            {% else %}
+                            <span>{{ (display_name or username)[0] | upper }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="avatar-actions">
+                            <label for="avatarFileInput" class="btn-outline">Choose Photo</label>
+                            <input id="avatarFileInput" type="file" accept="image/*" class="hidden" />
+                            <button type="button" id="removePhotoBtn" class="btn-text">Remove</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="displayNameInput">Display Name</label>
+                        <input id="displayNameInput" type="text" value="{{ display_name }}" required />
+                    </div>
+
+                    <div class="field">
+                        <label for="emailInput">Email Address</label>
+                        <input id="emailInput" type="email" value="{{ email }}" placeholder="you@example.com" />
+                    </div>
+
+                    <div class="readonly-meta">
+                        <span>Username: <strong>@{{ username }}</strong></span>
+                        <span>Account ID: <strong>#{{ account_id }}</strong></span>
+                    </div>
+
+                    <button type="submit" id="saveProfileBtn" class="btn-lime">Save Profile</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        let currentAvatarData = { avatar , tojson };
+        const avatarFileInput = document.getElementById('avatarFileInput');
+        const removePhotoBtn = document.getElementById('removePhotoBtn');
+        const displayNameInput = document.getElementById('displayNameInput');
+        const emailInput = document.getElementById('emailInput');
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        const toast = document.getElementById('toast');
+        let toastTimer;
+
+        function showToast(msg, isError = false) {
+            toast.textContent = msg;
+            toast.classList.toggle('error', isError);
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function renderAvatarUI(dataUrl, fallbackName) {
+            const initial = (fallbackName || 'U').trim().charAt(0).toUpperCase() || 'U';
+            const preview = document.getElementById('profileAvatarPreview');
+            const sidebarAvatar = document.getElementById('sidebarAvatar');
+            const markup = dataUrl
+                ? `<img src="${dataUrl}" alt="Profile Photo" />`
+                : `<span>${initial}</span>`;
+            preview.innerHTML = markup;
+            sidebarAvatar.innerHTML = markup;
+        }
+
+        avatarFileInput.addEventListener('change', () => {
+            const file = avatarFileInput.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select an image file.', true);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                currentAvatarData = reader.result;
+                renderAvatarUI(currentAvatarData, displayNameInput.value);
+            };
+            reader.readAsDataURL(file);
+        });
+
+        removePhotoBtn.addEventListener('click', () => {
+            currentAvatarData = '';
+            avatarFileInput.value = '';
+            renderAvatarUI('', displayNameInput.value);
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            saveProfileBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        display_name: displayNameInput.value.trim(),
+                        email: emailInput.value.trim(),
+                        avatar: currentAvatarData
+                    })
+                });
+                const data = await res.json();
+                if (!data.ok) {
+                    showToast(data.message, true);
+                } else {
+                    document.getElementById('sidebarName').textContent = data.data.display_name;
+                    renderAvatarUI(data.data.avatar, data.data.display_name);
+                    showToast(data.message);
+                }
+            } catch {
+                showToast('Could not save profile.', true);
+            }
+
+            saveProfileBtn.disabled = false;
+        });
+    </script>
+</body>
+
+</html>

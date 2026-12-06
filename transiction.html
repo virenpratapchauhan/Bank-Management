@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meridian Bank | Transactions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <span class="brand-dot"></span>
+                    <span class="brand-name">Meridian Bank</span>
+                </div>
+
+                <nav class="nav" aria-label="Main Menu">
+                    <a href="{{ url_for('dashboard') }}" class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+                    <a href="{{ url_for('withdraw_page') }}" class="nav-link {{ 'active' if active_page == 'withdraw' else '' }}">Withdraw</a>
+                    <a href="{{ url_for('deposit_page') }}" class="nav-link {{ 'active' if active_page == 'deposit' else '' }}">Deposit</a>
+                    <a href="{{ url_for('transfer_page') }}" class="nav-link {{ 'active' if active_page == 'transfer' else '' }}">Transfer</a>
+                    <a href="{{ url_for('transactions_page') }}" class="nav-link {{ 'active' if active_page == 'transactions' else '' }}">Transactions</a>
+                    <a href="{{ url_for('account_page') }}" class="nav-link {{ 'active' if active_page == 'account' else '' }}">Account</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="mini-profile">
+                    <div class="mini-avatar">
+                        {% if avatar %}
+                        <img src="{{ avatar }}" alt="{{ display_name }}" />
+                        {% else %}
+                        <span>{{ (display_name or username)[0] | upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="mini-info">
+                        <p class="mini-name">{{ display_name or username }}</p>
+                        <p class="mini-sub">@{{ username }} · #{{ account_id }}</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('logout') }}" class="logout-link">Log Out</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="card balance-card">
+                <div class="balance-top">
+                    <span class="label">Available Balance</span>
+                    <span class="id-pill">Account ID #{{ account_id }}</span>
+                </div>
+                <h1 class="balance">${{ '{:,.2f}'.format(balance) }}</h1>
+            </section>
+
+            <section class="card">
+                <div class="card-head-row">
+                    <div>
+                        <h2 class="section-title">Transaction History</h2>
+                        <p class="section-desc">All deposits, withdrawals, and transfers with exact amounts.</p>
+                    </div>
+                    <div class="filter-group" role="group" aria-label="Filter transactions">
+                        <button type="button" class="filter-btn active" data-filter="all">All</button>
+                        <button type="button" class="filter-btn" data-filter="deposit">Deposit</button>
+                        <button type="button" class="filter-btn" data-filter="withdraw">Withdraw</button>
+                        <button type="button" class="filter-btn" data-filter="transfer">Transfer</button>
+                    </div>
+                </div>
+
+                <div class="txn-list">
+                    {% for txn in transactions %}
+                    {% set signed = txn.signed_amount if txn.signed_amount is defined else (txn.amount if txn.type == 'credit' else -txn.amount) %}
+                    {% set cat = txn.category if txn.category is defined else 'deposit' %}
+                    <div class="txn-item" data-category="{{ cat }}">
+                        <div>
+                            <p class="txn-title">{{ txn.title }}</p>
+                            <p class="txn-meta">{{ cat | capitalize }} · {{ txn.date }}</p>
+                        </div>
+                        <span class="txn-amount {{ 'credit' if signed >= 0 else 'debit' }}">
+                            {{ '+' if signed >= 0 else '-' }}${{ '{:,.2f}'.format(signed | abs) }}
+                        </span>
+                    </div>
+                    {% else %}
+                    <p class="empty-msg">No transactions yet.</p>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const txnItems = document.querySelectorAll('.txn-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const selected = btn.dataset.filter;
+
+                txnItems.forEach(item => {
+                    const match = selected === 'all' || item.dataset.category === selected;
+                    item.style.display = match ? 'flex' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

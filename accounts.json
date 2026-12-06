@@ -1,0 +1,153 @@
+{
+    "accounts": [
+        {
+            "id": 1,
+            "username": "viren001",
+            "password": "scrypt:32768:8:1$OSEeWkdESV6oEDHS$91cb7285ce619da315b7d78dbbe66226431c5c0118ea8320ea2924925849fd6604868ccb63fe2c4f03f03086d580f43bab99faa2fc66412c02eb138f6d2a1def",
+            "account_number": "4829 7104 0001",
+            "card_frozen": false,
+            "transactions": [
+                {
+                    "id": "TXN-1003",
+                    "title": "Meridian Welcome Deposit",
+                    "category": "Deposit",
+                    "rail": "FedNow",
+                    "date": "Dec 06, 2026",
+                    "amount": 12450.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 12450.0
+                },
+                {
+                    "id": "TXN-1002",
+                    "title": "Orbital Yield Vault Allocation",
+                    "category": "Savings",
+                    "rail": "Internal",
+                    "date": "Dec 06, 2026",
+                    "amount": 32800.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 32800.0
+                },
+                {
+                    "id": "TXN-1001",
+                    "title": "Cloud Infrastructure Hosting",
+                    "category": "Software",
+                    "rail": "ACH",
+                    "date": "Dec 06, 2026",
+                    "amount": 240.0,
+                    "type": "debit",
+                    "status": "Settled",
+                    "signed_amount": -240.0
+                }
+            ],
+            "balance": 45010.0,
+            "display_name": "viren001",
+            "email": "",
+            "avatar": ""
+        },
+        {
+            "id": 2,
+            "username": "Admin123",
+            "password": "scrypt:32768:8:1$QYYEWBpquBaJvDXS$c4e3dc5738d3331623ec72b9a986c9bbf89f05617eb1fe670ebfad205e3e3ea1fa3645d9836f3216e6e7e07423fd0e71abd5e9ecbda54b27ccde6d6093b5f891",
+            "account_number": "4829 7104 0002",
+            "card_frozen": false,
+            "transactions": [
+                {
+                    "id": "TXN-1003",
+                    "title": "Meridian Welcome Deposit",
+                    "category": "Deposit",
+                    "rail": "FedNow",
+                    "date": "Dec 06, 2026",
+                    "amount": 12450.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 12450.0
+                },
+                {
+                    "id": "TXN-1002",
+                    "title": "Orbital Yield Vault Allocation",
+                    "category": "Savings",
+                    "rail": "Internal",
+                    "date": "Dec 06, 2026",
+                    "amount": 32800.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 32800.0
+                },
+                {
+                    "id": "TXN-1001",
+                    "title": "Cloud Infrastructure Hosting",
+                    "category": "Software",
+                    "rail": "ACH",
+                    "date": "Dec 06, 2026",
+                    "amount": 240.0,
+                    "type": "debit",
+                    "status": "Settled",
+                    "signed_amount": -240.0
+                }
+            ],
+            "balance": 45010.0,
+            "display_name": "Admin123",
+            "email": "",
+            "avatar": ""
+        },
+        {
+            "id": 3,
+            "username": "harshkumar001",
+            "password": "scrypt:32768:8:1$6gywTRLH5XYpaRHe$2a9b170640fe4ab6c22a4cfbec330d5424df13d4b5910e2cdcc1d1f3cf4a5c9c5ceeb153d1353dd263c7b4cfdfbbe7bd50ae18e7f4d4243c366df8743b016db5",
+            "account_number": "4829 7104 0003",
+            "card_frozen": false,
+            "transactions": [
+                {
+                    "id": "TXN-1004",
+                    "title": "Transfer to Orbital Vault",
+                    "category": "Internal Transfer",
+                    "rail": "Instant",
+                    "date": "Dec 06, 2026",
+                    "amount": 111.0,
+                    "type": "debit",
+                    "status": "Settled",
+                    "signed_amount": -111.0
+                },
+                {
+                    "id": "TXN-1003",
+                    "title": "Meridian Welcome Deposit",
+                    "category": "Deposit",
+                    "rail": "FedNow",
+                    "date": "Dec 06, 2026",
+                    "amount": 12450.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 12450.0
+                },
+                {
+                    "id": "TXN-1002",
+                    "title": "Orbital Yield Vault Allocation",
+                    "category": "Savings",
+                    "rail": "Internal",
+                    "date": "Dec 06, 2026",
+                    "amount": 32800.0,
+                    "type": "credit",
+                    "status": "Settled",
+                    "signed_amount": 32800.0
+                },
+                {
+                    "id": "TXN-1001",
+                    "title": "Cloud Infrastructure Hosting",
+                    "category": "Software",
+                    "rail": "ACH",
+                    "date": "Dec 06, 2026",
+                    "amount": 240.0,
+                    "type": "debit",
+                    "status": "Settled",
+                    "signed_amount": -240.0
+                }
+            ],
+            "balance": 45010.0,
+            "display_name": "harshkumar001",
+            "email": "",
+            "avatar": ""
+        }
+    ]
+}
